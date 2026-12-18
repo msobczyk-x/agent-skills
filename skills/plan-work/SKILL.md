@@ -1,12 +1,12 @@
 ---
 name: plan-work
-description: Run a plan-driven workflow from requirements to stacked PRs. Gathers requirements from docs or by interviewing the user, writes an approved task plan with runnable checks, then for each task implements it (with /poteto-mode), verifies it against the real artifact, runs /code-review and /simplify, re-verifies, confirms with the user via /commit-plan, pushes, opens a PR, and moves to the next task. Ends by tracing every requirement to evidence. Use when asked to plan and execute work, work through a plan task by task, implement docs or a spec as a series of PRs, or run a requirements-to-PR workflow.
+description: Run a plan-driven workflow from requirements to stacked PRs. Gathers requirements from docs or by interviewing the user, writes an approved task plan with runnable checks, then for each task implements it (with /poteto-mode), verifies it against the real artifact, runs /code-review and /simplify, re-verifies, commits it via /commit-changes with no per-task prompt, pushes, opens a PR, and moves to the next task. Ends by tracing every requirement to evidence. Use when asked to plan and execute work, work through a plan task by task, implement docs or a spec as a series of PRs, or run a requirements-to-PR workflow.
 ---
 
 # Plan Work
 
 A loop over an approved plan. Every task goes through the same steps, in order:
-implement → verify → review → simplify → re-verify → confirm + commit → push + PR.
+implement → verify → review → simplify → re-verify → commit → push + PR.
 The plan file is the only state, so the workflow can stop and resume at any point.
 
 ## Skills used
@@ -16,7 +16,7 @@ The plan file is the only state, so the workflow can stop and resume at any poin
 | Implement | `/poteto-mode` | implement directly, aimed at the task's checks |
 | Review | `/code-review` | [`pragmatic-review`](../pragmatic-review/SKILL.md), then fix its findings |
 | Simplify | `/simplify` | [`code-simplify`](../code-simplify/SKILL.md) |
-| Commit | [`commit-plan`](../commit-plan/SKILL.md) | none: required |
+| Commit | [`commit-changes`](../commit-changes/SKILL.md) | none: required |
 
 Name the fallback in the task report when you use one.
 
@@ -67,7 +67,8 @@ PR was impossible. The first unchecked task is where the workflow resumes.
 3. Order the tasks so each one builds on the ones before. PRs stack: T1 bases on
    the default branch, and every later task bases on the previous task's branch.
 4. Write the plan file and show it to the user. Get explicit approval before any
-   code changes. That approval covers the plan only, not commits.
+   code changes. That approval also authorizes every task's commits, so the
+   workflow never asks to confirm a commit.
 5. Commit the plan file as part of T1's commits, not on its own.
 
 ## 3. Run each task
@@ -90,14 +91,11 @@ reorder them.
 6. **Re-verify.** Run the same checks again, because the fixes from review and
    simplify can change behavior. Update the evidence. Fix any regression, then
    verify again.
-7. **Confirm done as intended.** Show a short task report: what the task set out
-   to do, the requirements it covers, each check with its result and evidence,
-   any fallback skill used, and anything left unverified. Then run `commit-plan`.
-   Its `Commit?` gate is the user's confirmation that the task is done as
-   intended. Never pre-answer it or route around it.
-   - **Yes, commit**: continue.
-   - **Adjust first**: take the user's note back to step 2 of this task.
-   - **No, plan only**: stop the workflow here (step 4).
+7. **Commit.** Show a short task report: what the task set out to do, the
+   requirements it covers, each check with its result and evidence, any fallback
+   skill used, and anything left unverified. Then run `commit-changes` on the
+   task's diff. It commits without asking; do not add a confirmation prompt of
+   your own. The user steers through the PR and the final report instead.
 8. **Push and open the PR.** `git push -u origin <branch>`, then
    `gh pr create --base <base>` when a GitHub remote and `gh` are available. The
    PR body opens with the task's goal, lists its checks and evidence, and links
@@ -111,8 +109,7 @@ Stop, update the plan file, and report where the workflow stands when:
 
 - a check still fails after two fix attempts, before or after review;
 - review finds a problem you cannot fix within the task's scope;
-- a commit, hook, or push fails;
-- the user answers **No, plan only** at the commit gate.
+- a commit, hook, or push fails.
 
 Never force-push, merge a PR, use `--no-verify`, or rewrite history.
 
