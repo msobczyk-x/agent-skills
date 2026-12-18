@@ -14,10 +14,20 @@ commit without a confirmation prompt; you review each task in its PR. At the end
 passing checks. The plan file holds all state, so an interrupted run resumes at
 the first unchecked task.
 
-Requires [`commit-changes`](../commit-changes/). Uses the host's `/poteto-mode`,
-`/code-review`, and `/simplify` skills, and falls back to
-[`pragmatic-review`](../pragmatic-review/) and [`code-simplify`](../code-simplify/)
-when the host lacks them. PRs need `gh` and a GitHub remote. Without them the run
+Requires [`commit-changes`](../commit-changes/) and
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) (`poteto-mode` and
+the skills it loads). Uses the host's `/code-review` and `/simplify`, and falls
+back to [`pragmatic-review`](../pragmatic-review/) and
+[`code-simplify`](../code-simplify/) when the host lacks them. Every run starts by
+checking these and, once you approve, installs the missing ones globally. To
+install them yourself up front:
+
+```bash
+npx skills add msobczyk-x/agent-skills --skill plan-work --global
+bash ~/.agents/skills/plan-work/scripts/ensure-deps.sh --install
+```
+
+PRs need `gh` and a GitHub remote. Without them the run
 still commits and records why there is no PR.
 
 Portable [Agent Skill](https://agentskills.io): works in Claude Code, Codex, and

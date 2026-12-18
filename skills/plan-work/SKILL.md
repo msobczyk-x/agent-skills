@@ -20,6 +20,20 @@ The plan file is the only state, so the workflow can stop and resume at any poin
 
 Name the fallback in the task report when you use one.
 
+## 0. Check dependencies
+
+Before step 1, run [`scripts/ensure-deps.sh`](scripts/ensure-deps.sh). It prints
+`{"missing":[...]}` and installs nothing. This repo's skills (`commit-changes`,
+`pragmatic-review`, `code-simplify`) and pstack (`poteto-mode` with its
+principle and writing skills, from `cursor/plugins`) are the dependencies.
+
+- Nothing missing: go to step 1.
+- Something missing: list it and ask once to install it. pstack is a third-party
+  source, so never install without a yes. On yes, run
+  `scripts/ensure-deps.sh --install`, which installs globally with `npx skills`
+  and prints the check again. On no, continue with the fallbacks above, except
+  for `commit-changes`: without it, stop.
+
 ## The plan file
 
 Default path `docs/plans/<slug>.md` in the target repo, or the path the user names.
