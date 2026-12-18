@@ -5,19 +5,29 @@ requirements from docs or by asking you, writes a task plan with runnable checks
 and once you approve it runs every task through the same loop:
 
 implement (`/poteto-mode`) → verify → `/code-review` → `/simplify` → re-verify →
-confirm + commit (`commit-plan`) → push + PR → next task.
+commit (`commit-changes`) → push + PR → next task.
 
 Each task's checks run against the real artifact before review and again after
 it, and the evidence is written into the plan file
-(`docs/plans/<slug>.md`). The `commit-plan` gate pauses once per task so you
-confirm the task was done as intended. At the end every requirement is traced to
+(`docs/plans/<slug>.md`). Approving the plan authorizes the commits, so tasks
+commit without a confirmation prompt; you review each task in its PR. At the end every requirement is traced to
 passing checks. The plan file holds all state, so an interrupted run resumes at
 the first unchecked task.
 
-Requires [`commit-plan`](../commit-plan/). Uses the host's `/poteto-mode`,
-`/code-review`, and `/simplify` skills, and falls back to
-[`pragmatic-review`](../pragmatic-review/) and [`code-simplify`](../code-simplify/)
-when the host lacks them. PRs need `gh` and a GitHub remote. Without them the run
+Requires [`commit-changes`](../commit-changes/) and
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) (`poteto-mode` and
+the skills it loads). Uses the host's `/code-review` and `/simplify`, and falls
+back to [`pragmatic-review`](../pragmatic-review/) and
+[`code-simplify`](../code-simplify/) when the host lacks them. Every run starts by
+checking these and, once you approve, installs the missing ones globally. To
+install them yourself up front:
+
+```bash
+npx skills add msobczyk-x/agent-skills --skill plan-work --global
+bash ~/.agents/skills/plan-work/scripts/ensure-deps.sh --install
+```
+
+PRs need `gh` and a GitHub remote. Without them the run
 still commits and records why there is no PR.
 
 Portable [Agent Skill](https://agentskills.io): works in Claude Code, Codex, and
