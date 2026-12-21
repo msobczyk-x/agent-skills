@@ -16,7 +16,7 @@ OpenCode with no per-tool duplication.
 | [`pragmatic-review`](skills/pragmatic-review/) | Senior-engineer code review of the branch diff against DRY/YAGNI/SOLID/Pragmatic Programmer; delegates to Vercel React skills for React/RN. |
 | [`commit-plan`](skills/commit-plan/) | Propose logical commits from the current diff — a Conventional Commit message + the files to stage for each — then create them on your confirmation. No pushes, no agent attribution in messages. |
 | [`commit-changes`](skills/commit-changes/) | Same grouping and rules as `commit-plan`, but creates the commits right away with no confirmation prompt. No pushes, no agent attribution in messages. |
-| [`plan-work`](skills/plan-work/) | Requirements → approved task plan → per task: implement, verify, review, simplify, re-verify, commit, stacked PR. Ends by tracing every requirement to evidence. |
+| [`plan-work`](skills/plan-work/) | Requirements → plan of atomic, human-reviewable tasks (~300 lines each, linted) → per task: implement, verify, review, simplify, re-verify, commit, stacked PR, with a fresh agent per role. Ends by tracing every requirement to evidence. |
 | [`security-harden`](skills/security-harden/) | Scan a repo's security measures (CI/CD, secrets, containers, dependency updates, governance) against a current baseline, report gaps, and apply confirmed fixes; delegates to the language subskills below. |
 | [`security-harden-js`](skills/security-harden-js/) | JS/TS supply-chain hardening (pnpm/npm/yarn/bun) plus Node API and web-app security checks. |
 | [`security-harden-python`](skills/security-harden-python/) | Python supply-chain hardening (uv/pip/poetry): locked installs, pip-audit, Bandit, Semgrep. |
