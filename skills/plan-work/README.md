@@ -1,8 +1,9 @@
 # plan-work
 
 Runs a plan-driven workflow from requirements to stacked PRs. It gathers
-requirements from docs or by asking you, writes a task plan with runnable checks,
-and once you approve it runs every task through the same loop:
+requirements from docs or by asking you, then writes and shows the plan in chat.
+Choose **Start work** or request changes. Once you approve the plan, each task
+goes through the same loop:
 
 implement (`/poteto-mode`) → size gate → verify → `/code-review` → `/simplify` →
 re-verify → size gate → commit (`commit-changes`) → push + PR → next task.

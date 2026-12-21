@@ -10,6 +10,9 @@ implement → size gate → verify → review → simplify → re-verify → siz
 The plan file records progress and the location of any deferred changes, so the
 workflow can stop and resume.
 
+After writing a plan, [present it in chat and ask for approval](#present-the-plan-for-approval)
+in the same turn. Wait for the user's answer before starting the task loop.
+
 You are the lead: you coordinate and write no task code. The implementer,
 verifier, and reviewer are each a new agent with no history, briefed with only
 what its job needs. Read [`references/agent-briefs.md`](references/agent-briefs.md)
@@ -83,7 +86,9 @@ PR was impossible. The first unchecked task is where the workflow resumes.
 
 ## 1. Gather requirements
 
-- If the user named or linked an existing plan file, go to step 3 and resume.
+- If the user named or linked an existing plan file, read it. If they explicitly
+  ask you to execute it or resume its approved run, go to step 3. Otherwise,
+  [present the plan for approval](#present-the-plan-for-approval).
 - If the user pointed at docs (files, URLs, issues), read them all and extract
   the requirements.
 - Otherwise interview the user, with a structured question tool when the host has
@@ -99,24 +104,29 @@ at most ~300 changed lines, lands on its own, checks itself, and reads on its
 own.
 
 1. Give every requirement an acceptance outcome a person could observe.
-2. Decompose the work by following every pass in
-   [`references/decomposition.md`](references/decomposition.md): map the changes
-   at file level, draft, test each task for atomicity, reread as the reviewer,
-   and repeat until nothing changes. Do not shortcut to a draft.
-3. PRs stack: T1 bases on the default branch, and every later task bases on the
-   previous task's branch.
-4. Write the plan file, run [`scripts/check-plan.mjs <plan>`](scripts/check-plan.mjs),
-   and fix the plan until it prints `"ok": true`.
-5. Show the plan with each task's `kind`, `size`, and `review` line, and its
-   assumptions. Get explicit approval before any code changes. That approval also
-   authorizes every task's commits, and any size-gate split in step 3, so the
-   workflow never asks to confirm either.
-6. Commit the plan file as part of T1's commits, not on its own.
+2. Follow every pass in [the decomposition guide](references/decomposition.md)
+   to write and lint the plan.
+3. [Present the plan for approval](#present-the-plan-for-approval) in the same
+   turn.
+
+### Present the plan for approval
+
+1. Link the saved plan and print the plan in chat. Include the goal, requirements
+   and their acceptance outcomes, assumptions, and every task in order. Show each
+   task's kind, size, files, review focus, checks, and branch and base.
+2. After the plan, ask **"Start work on this plan, or would you like changes?"**
+   If the host can show the plan before a structured prompt, offer **Start work**
+   and **Request changes**. Otherwise, make the question the last line of the
+   same chat reply as the plan.
+3. Wait for the user's reply. If they request changes, ask for details if needed,
+   revise the plan, rerun [`check-plan.mjs`](scripts/check-plan.mjs), and show the
+   revised plan with the same question. Explicit approval starts step 3 and
+   authorizes each task's commits and any size-gate split.
 
 ## 3. Run each task
 
-Take the first unchecked task and run these steps in order. Do not skip or
-reorder them.
+After the user has approved the plan or explicitly directed you to execute an
+existing plan, take the first unchecked task and run these steps in order.
 
 1. **Branch.** `git switch -c <branch> <base>`. If the branch already exists,
    switch to it and carry on from the evidence the plan already holds.
@@ -147,10 +157,9 @@ reorder them.
    commit. If you split it, start again with verification and review of the
    first part before committing. Show a short task report with the task's goal,
    covered requirements, final measured diff size, checks and evidence, any
-   split or fallback skill used, and anything left unverified. Then run
-   `commit-changes` on the task's diff. It commits without asking; do not add a
-   confirmation prompt of your own. The user steers through the PR and the final
-   report instead.
+   split or fallback skill used, and anything left unverified. Run
+   `commit-changes` on the task's diff, including the plan file in T1's commits.
+   The plan approval authorizes the commit.
 9. **Push and open the PR.** `git push -u origin <branch>`, then
    `gh pr create --base <base>` when a GitHub remote and `gh` are available. The
    PR body opens with the task's goal, then its `review:` line so the reviewer

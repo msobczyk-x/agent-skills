@@ -4,7 +4,7 @@ The plan decides what every PR looks like, and a person reviews each one. Take
 your time here. A task is **atomic** when a reviewer can read its PR in one
 sitting and judge it without opening any other PR.
 
-Work through the passes in order. Do not show the plan before pass 6.
+Complete all five passes before [presenting the plan for approval](../SKILL.md#present-the-plan-for-approval).
 
 ## Pass 1: map
 
@@ -25,8 +25,9 @@ A change you cannot place on a file is not understood yet. Read more code.
 Group the changes into tasks and order them by dependency, not by requirement
 order: a fix, refactor, or helper that a later task leans on goes first. Each
 task gets every field of the plan template: `kind`, `size`, `review`,
-`context`, `done when`, branch and base. Write every gap you had to decide yourself under
-`## Assumptions`.
+`context`, `done when`, branch and base. Base T1 on the default branch. Base
+each later task on the previous task's branch. Write every gap you had to decide
+yourself under `## Assumptions`.
 
 ## Pass 3: atomicity test
 
@@ -80,11 +81,6 @@ fields, the title rule, the size budget (`--budget N` to override), the
 requirement coverage, and the branch stack. Fix the plan until it is clean. The
 lint cannot judge "lands alone", "reads alone", or "briefs alone": pass 4 covers
 those.
-
-## Pass 6: present
-
-Show the plan with each task's `kind`, `size`, and `review` line visible, so
-the user approves the PRs they will review, not just the goals.
 
 ## Split an oversized task
 
