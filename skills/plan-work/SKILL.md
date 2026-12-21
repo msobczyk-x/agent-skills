@@ -1,6 +1,17 @@
 ---
 name: plan-work
-description: Run a plan-driven workflow from requirements to stacked PRs. Gathers requirements from docs or by interviewing the user, decomposes the work over several passes into atomic tasks that a person can review in one sitting (one intent, one kind of change, ~300 changed lines at most, each with runnable checks), gets the plan approved, then for each task starts fresh agents that get only that task's context, one per role: implements it (with /poteto-mode), verifies it against the real artifact, runs /code-review and /simplify, re-verifies, commits it via /commit-changes with no per-task prompt, pushes, opens a PR, and moves to the next task. Ends by tracing every requirement to evidence. Use when asked to plan and execute work, work through a plan task by task, implement docs or a spec as a series of PRs, or run a requirements-to-PR workflow.
+description: >-
+  Run a plan-driven workflow from requirements to stacked PRs. Gathers requirements
+  from docs or by interviewing the user, decomposes the work over several passes into
+  atomic tasks that a person can review in one sitting (one intent, one kind of change,
+  ~300 changed lines at most, each with runnable checks), gets the plan approved, then
+  for each task starts fresh agents that get only that task's context, one per role:
+  implements it (with /poteto-mode), verifies it against the real artifact, runs
+  /code-review and /simplify, re-verifies, commits it via /commit-changes with no per-task
+  prompt, pushes, opens a PR, and moves to the next task. Ends by tracing every
+  requirement to evidence. Use when asked to plan and execute work, work through a
+  plan task by task, implement docs or a spec as a series of PRs, or run a
+  requirements-to-PR workflow.
 ---
 
 # Plan Work
